@@ -1,9 +1,9 @@
-import fetcher
-import calculator
-import performance
-import security_performance
-import visualizer
-import show_valuation
+from . import fetcher
+from . import calculator
+from . import performance
+from . import security_performance
+from . import visualizer
+from . import show_valuation
 
 def run_pipeline():
     print("=== STARTING INTEGRITI-GIPS PIPELINE ===\n")

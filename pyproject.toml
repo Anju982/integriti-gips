@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "integriti-gips"
+version = "0.1.0"
+authors = [
+  { name="Integriti Developer", email="developer@integriti.ai" },
+]
+description = "A GIPS-compliant equity return performance calculator"
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "pandas",
+    "yfinance",
+    "pydantic",
+    "quantstats",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "plotly",
+    "python-dateutil",
+    "requests",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/integriti-ai/integriti-gips"
+"Bug Tracker" = "https://github.com/integriti-ai/integriti-gips/issues"
+
+[project.scripts]
+integriti-gips = "integriti_gips.pipeline:run_pipeline"
+
+[tool.hatch.build.targets.wheel]
+packages = ["integriti_gips"]

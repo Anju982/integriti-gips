@@ -1,9 +1,13 @@
 import pandas as pd
-import matplotlib.pyplot as plt
 import yfinance as yf
+import os
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
 from datetime import datetime
 
 def generate_plots():
+    print(f"DEBUG: Current Working Directory is {os.getcwd()}")
     try:
         # 1. Load Data
         df_emv = pd.read_csv('daily_emv.csv')
@@ -16,8 +20,19 @@ def generate_plots():
         # 2. Fetch Benchmark (SPY) for comparison
         start_date = df_emv.index.min()
         end_date = df_emv.index.max()
-        spy = yf.download('SPY', start=start_date, end=end_date)['Adj Close']
-        spy_returns = spy.pct_change().dropna()
+        spy = yf.download('SPY', start=start_date, end=end_date)
+        
+        # yfinance 0.2+ returns a DataFrame with the ticker as a level in columns if not handled correctly
+        # or simplified if auto_adjust=True
+        if 'Adj Close' in spy.columns:
+            spy_price = spy['Adj Close']
+        elif 'Close' in spy.columns:
+            spy_price = spy['Close']
+        else:
+            # MultiIndex case or other
+            spy_price = spy.iloc[:, 0] # Fallback to first column
+            
+        spy_returns = spy_price.pct_change().dropna()
         spy_cum = (1 + spy_returns).cumprod()
         
         # 3. Plot 1: Cumulative Returns (Portfolio vs Benchmark)

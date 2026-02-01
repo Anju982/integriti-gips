@@ -2,7 +2,7 @@ import pandas as pd
 import json
 from datetime import datetime, date, timedelta
 from decimal import Decimal
-from models import Transaction, TransactionType
+from .models import Transaction, TransactionType
 
 def load_data():
     # Load transactions using Pandas for easier grouping/sorting
