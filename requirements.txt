@@ -1,0 +1,17 @@
+# --- Core Data & Finance ---
+pandas
+yfinance
+pydantic
+
+# --- Quantitative & Statistical Analysis ---
+quantstats
+numpy
+scipy
+
+# --- Visualization & Reporting ---
+matplotlib
+plotly
+
+# --- Utilities ---
+python-dateutil
+requests
